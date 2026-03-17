@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JR Dacutanan L300 Rental Services | Bulacan</title>
+  <meta name="description" content="Affordable and reliable L300 rental service in Bulacan. House moving, furniture delivery, hauling, and transport." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Leaflet CSS — free map, no API key -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<style>
+/* ==========================================================
+   JR Dacutanan L300 Rental — style.css
+   Theme: Dark Navy (#0a1628) + White + Orange (#f5820a)
+   Fonts: Bebas Neue (headings) + Nunito (body)
+========================================================== */
+
+/* ----- VARIABLES ---------------------------------------- */
+:root {
+  --navy:       #0a1628;
+  --navy-2:     #0f2040;
+  --navy-3:     #162d57;
+  --orange:     #f5820a;
+  --orange-dk:  #d46900;
+  --orange-bg:  rgba(245,130,10,.12);
+  --white:      #ffffff;
+  --offwhite:   #f7f9fc;
+  --border:     #dde2ef;
+  --muted:      #6b7694;
+  --text:       #0d1426;
+  --r-sm:       8px;
+  --r-md:       14px;
+  --r-lg:       22px;
+  --shadow-sm:  0 2px 8px rgba(10,22,40,.08);
+  --shadow-md:  0 6px 24px rgba(10,22,40,.14);
+  --shadow-lg:  0 14px 48px rgba(10,22,40,.18);
+  --transition: .3s ease;
+  --nav-h:      72px;
+  --max-w:      1200px;
+  --sec-py:     88px;
+}
+
+/* ----- RESET -------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Nunito',sans-serif;color:var(--text);background:var(--white);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ----- UTILITIES ---------------------------------------- */
+.container{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 24px}
+.section{padding:var(--sec-py) 0}
+.hidden{display:none!important}
+
+/* ----- BUTTONS ------------------------------------------ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 26px;border-radius:var(--r-sm);font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:.95rem;cursor:pointer;border:2px solid transparent;
+  transition:all var(--transition);white-space:nowrap;line-height:1.3;
+}
+.btn-lg{padding:14px 32px;font-size:1.05rem}
+.btn-full{width:100%;justify-content:center}
+
+.btn-orange{background:var(--orange);color:var(--white);border-color:var(--orange)}
+.btn-orange:hover{background:var(--orange-dk);border-color:var(--orange-dk);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,130,10,.35)}
+
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.7)}
+.btn-ghost:hover{background:var(--white);color:var(--navy);transform:translateY(-2px)}
+
+.btn-outline{background:transparent;color:var(--orange);border-color:var(--orange)}
+.btn-outline:hover{background:var(--orange);color:var(--white);transform:translateY(-2px)}
+
+.btn-outline-white{background:transparent;color:var(--white);border-color:rgba(255,255,255,.5)}
+.btn-outline-white:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+
+/* Spinner */
+.spinner{
+  width:17px;height:17px;border-radius:50%;
+  border:2.5px solid rgba(255,255,255,.35);border-top-color:var(--white);
+  animation:spin .7s linear infinite;flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ----- SECTION HEADER ----------------------------------- */
+.sec-head{text-align:center;margin-bottom:54px}
+.sec-head--light .sec-tag{border-color:var(--orange);color:var(--orange)}
+.sec-head--light h2{color:var(--white)}
+.sec-head--light p{color:rgba(255,255,255,.65)}
+
+.sec-tag{
+  display:inline-block;padding:4px 16px;border-radius:40px;
+  background:var(--orange-bg);border:1px solid var(--orange);
+  color:var(--orange);font-size:.74rem;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;
+}
+.sec-head h2{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3rem);
+  letter-spacing:2px;color:var(--navy);line-height:1.1;margin-bottom:12px;
+}
+.sec-head p{color:var(--muted);font-size:1.02rem;max-width:560px;margin:0 auto}
+
+/* ----- HEADER / NAV ------------------------------------- */
+#header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background var(--transition),box-shadow var(--transition)}
+#header.scrolled{background:var(--navy);box-shadow:var(--shadow-md)}
+
+.navbar{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+
+.logo{display:flex;align-items:center;gap:10px}
+.logo-emoji{font-size:1.9rem;transition:transform var(--transition)}
+.logo:hover .logo-emoji{transform:scale(1.12) rotate(-5deg)}
+.logo div{display:flex;flex-direction:column;line-height:1.2}
+.logo-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--white)}
+.logo-tagline{font-size:.63rem;font-weight:800;color:var(--orange);letter-spacing:1.2px;text-transform:uppercase}
+
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{
+  color:rgba(255,255,255,.82);font-size:.87rem;font-weight:600;
+  padding:7px 11px;border-radius:6px;transition:all var(--transition);position:relative;
+}
+.nav-link:hover{color:var(--white)}
+.nav-link.active{color:var(--orange)}
+.nav-link::after{
+  content:'';position:absolute;bottom:2px;left:11px;right:11px;height:2px;
+  background:var(--orange);border-radius:2px;transform:scaleX(0);transition:transform var(--transition);
+}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+
+.nav-book-btn{
+  background:var(--orange);color:var(--white)!important;border-radius:var(--r-sm);
+  margin-left:6px;padding:8px 18px;
+}
+.nav-book-btn::after{display:none}
+.nav-book-btn:hover{background:var(--orange-dk);transform:translateY(-1px)}
+
+.hamburger{display:none;flex-direction:column;gap:5.5px;padding:5px;z-index:1100}
+.hamburger span{display:block;width:26px;height:2.5px;background:var(--white);border-radius:2px;transition:all var(--transition)}
+.hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ----- HERO --------------------------------------------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('images/l300-vehicle.jpg') center/cover no-repeat,
+             linear-gradient(135deg,#0a1628 0%,#1a3a6e 100%);
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(110deg,rgba(8,16,35,.93) 0%,rgba(10,22,60,.78) 55%,rgba(10,22,60,.5) 100%);
+}
+.hero-inner{
+  position:relative;z-index:2;padding-top:calc(var(--nav-h) + 20px);padding-bottom:60px;
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(245,130,10,.15);border:1px solid rgba(245,130,10,.5);
+  color:var(--orange);padding:6px 16px;border-radius:40px;
+  font-size:.8rem;font-weight:700;margin-bottom:22px;
+  animation:fadeUp .6s .1s both;
+}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,9vw,5.8rem);
+  letter-spacing:3px;color:var(--white);line-height:1.05;
+  margin-bottom:20px;animation:fadeUp .6s .25s both;
+}
+.hero-accent{color:var(--orange);text-shadow:0 0 40px rgba(245,130,10,.5);font-style:normal}
+.hero-sub{
+  color:rgba(255,255,255,.8);font-size:clamp(.95rem,2.5vw,1.15rem);
+  max-width:500px;margin-bottom:34px;line-height:1.72;animation:fadeUp .6s .4s both;
+}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:50px;animation:fadeUp .6s .55s both}
+.hero-stats{display:flex;align-items:center;gap:22px;flex-wrap:wrap;animation:fadeUp .6s .7s both}
+.hstat{display:flex;flex-direction:column}
+.hstat b{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--orange);letter-spacing:1px;line-height:1}
+.hstat span{font-size:.74rem;color:rgba(255,255,255,.6);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.hstat-sep{width:1px;height:34px;background:rgba(255,255,255,.18)}
+
+.hero-scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.hero-scroll-hint span{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:700}
+.scroll-dot{width:6px;height:6px;background:var(--orange);border-radius:50%;animation:bounce 1.6s infinite}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(9px);opacity:.35}}
+
+/* ----- SERVICE CARDS ------------------------------------ */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+
+.card{
+  background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-md);
+  padding:30px 26px;transition:all var(--transition);display:flex;
+  flex-direction:column;gap:11px;box-shadow:var(--shadow-sm);
+}
+.card:hover{border-color:var(--orange);transform:translateY(-5px);box-shadow:var(--shadow-md),0 0 0 3px var(--orange-bg)}
+.card-icon{font-size:2.2rem;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--orange-bg);border-radius:12px}
+.card h3{font-size:1.12rem;font-weight:800;color:var(--navy)}
+.card p{color:var(--muted);font-size:.91rem;flex:1;line-height:1.6}
+.card .btn{align-self:flex-start;margin-top:4px}
+
+.svc-card--dark{background:var(--navy);border-color:var(--navy)}
+.svc-card--dark h3,.svc-card--dark p{color:var(--white)}
+.svc-card--dark p{color:rgba(255,255,255,.65)}
+.svc-card--dark .card-icon{background:rgba(245,130,10,.15)}
+
+/* ----- FLEET -------------------------------------------- */
+.fleet-section{background:var(--offwhite)}
+.fleet-card{
+  display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--shadow-lg);background:var(--white);
+}
+.fleet-img-side{
+  position:relative;background:linear-gradient(135deg,var(--navy-2),var(--navy-3));
+  min-height:360px;overflow:hidden;
+}
+.fleet-photo{width:100%;height:100%;object-fit:cover;display:block}
+.fleet-fallback{
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:10px;color:rgba(255,255,255,.6);text-align:center;padding:24px;
+}
+.fleet-fallback span{font-size:5rem}
+.fleet-fallback p{font-size:1.1rem;font-weight:700}
+.fleet-fallback small{font-size:.78rem;opacity:.6}
+.fleet-avail-badge{
+  position:absolute;top:16px;left:16px;background:#10b981;color:var(--white);
+  padding:4px 14px;border-radius:40px;font-size:.76rem;font-weight:800;
+}
+.fleet-info-side{padding:38px}
+.fleet-info-side h3{
+  font-family:'Bebas Neue',sans-serif;font-size:2.3rem;letter-spacing:2px;
+  color:var(--navy);margin-bottom:4px;
+}
+.fleet-sub{color:var(--orange);font-weight:700;font-size:.88rem;margin-bottom:26px}
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+.spec-item{display:flex;align-items:flex-start;gap:9px}
+.spec-item>span{font-size:1.2rem;margin-top:2px;flex-shrink:0}
+.spec-item div{display:flex;flex-direction:column}
+.spec-item b{font-size:.8rem;font-weight:800;color:var(--navy)}
+.spec-item em{font-style:normal;font-size:.76rem;color:var(--muted)}
+
+/* ----- PRICING ------------------------------------------ */
+.pricing-wrap{display:grid;grid-template-columns:1.45fr 1fr;gap:26px;align-items:start}
+
+.price-main-card{background:var(--navy);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.price-card-head{background:var(--orange);padding:28px 34px}
+.price-badge{
+  display:inline-block;background:rgba(255,255,255,.2);color:var(--white);
+  padding:3px 12px;border-radius:20px;font-size:.7rem;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;
+}
+.price-big{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);letter-spacing:2px;line-height:1}
+.price-big small{font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:600;letter-spacing:0;opacity:.85}
+
+.price-list{padding:26px 34px;display:flex;flex-direction:column;gap:16px}
+.price-list li{display:flex;align-items:flex-start;gap:11px}
+.price-list li>span{font-size:1.15rem;margin-top:2px;flex-shrink:0}
+.price-list li div{display:flex;flex-direction:column}
+.price-list li b{color:var(--white);font-size:.92rem;font-weight:800}
+.price-list li em{font-style:normal;color:rgba(255,255,255,.58);font-size:.82rem}
+
+.formula-box{margin:0 34px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(245,130,10,.3);border-radius:var(--r-sm);padding:14px 18px}
+.formula-box p{color:var(--orange);font-size:.83rem;margin-bottom:6px}
+.formula-box code{font-family:'Courier New',monospace;color:var(--white);font-size:.88rem;font-weight:700}
+.price-main-card .btn-full{margin:0 34px 30px;width:calc(100% - 68px)}
+
+.price-side{display:flex;flex-direction:column;gap:14px}
+.info-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-md);padding:20px 22px;box-shadow:var(--shadow-sm)}
+.info-card h5{font-size:.88rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+.info-card ul{display:flex;flex-direction:column;gap:6px}
+.info-card ul li{font-size:.86rem;color:var(--muted);padding-left:12px;position:relative}
+.info-card ul li::before{content:'›';position:absolute;left:0;color:var(--orange);font-weight:700}
+.info-card p{font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.info-card--dark{background:var(--navy);border-color:var(--navy)}
+.info-card--dark h5{color:var(--orange)}
+.info-card--dark p{color:rgba(255,255,255,.65)}
+
+/* ----- CALCULATOR --------------------------------------- */
+.calc-section{background:var(--navy)}
+
+.calc-layout{display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start}
+
+.calc-form-panel{display:flex;flex-direction:column;gap:14px}
+
+.api-notice{
+  display:flex;align-items:flex-start;gap:10px;
+  background:rgba(245,200,10,.1);border:1px solid rgba(245,200,10,.4);
+  border-radius:var(--r-sm);padding:12px 16px;color:rgba(255,255,255,.85);font-size:.83rem;
+}
+.api-notice b{display:block;color:#ffd166;margin-bottom:2px}
+.api-notice a{color:var(--orange);text-decoration:underline}
+
+.calc-field{display:flex;flex-direction:column;gap:6px}
+.calc-field label{font-size:.85rem;font-weight:700;color:rgba(255,255,255,.8)}
+.calc-input{
+  padding:12px 15px;background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.18);border-radius:var(--r-sm);
+  color:var(--white);font-family:'Nunito',sans-serif;font-size:.93rem;
+  transition:border-color var(--transition);width:100%;
+}
+.calc-input::placeholder{color:rgba(255,255,255,.32)}
+.calc-input:focus{outline:none;border-color:var(--orange);background:rgba(255,255,255,.1)}
+/* Number input arrows */
+.calc-input[type=number]::-webkit-inner-spin-button,
+.calc-input[type=number]::-webkit-outer-spin-button{opacity:1}
+
+.manual-km-row{display:flex;align-items:center;gap:10px}
+.manual-km-row .calc-input{flex:1}
+.km-unit{color:var(--orange);font-weight:800;font-size:.95rem;white-space:nowrap}
+.calc-hint{font-size:.76rem;color:rgba(255,255,255,.45)}
+
+/* Result box */
+.calc-result{
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(245,130,10,.4);
+  border-radius:var(--r-md);padding:20px;
+}
+.result-rows{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.result-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.result-row:last-child{border-bottom:none;padding-bottom:0}
+.r-label{font-size:.82rem;color:rgba(255,255,255,.58);font-weight:600}
+.r-val{font-weight:800;color:var(--white);font-size:.93rem}
+.result-row--price .r-label{color:var(--orange)}
+.r-price{color:var(--orange)!important;font-family:'Bebas Neue',sans-serif;font-size:1.8rem!important;letter-spacing:1px}
+.result-note{font-size:.74rem;color:rgba(255,255,255,.38);margin-bottom:12px;line-height:1.5}
+
+/* Error */
+.calc-error{
+  display:flex;align-items:flex-start;gap:8px;background:rgba(239,68,68,.12);
+  border:1px solid rgba(239,68,68,.35);border-radius:var(--r-sm);
+  padding:11px 14px;color:#fca5a5;font-size:.86rem;line-height:1.5;
+}
+
+/* ── MAP PANEL ─────────────────────────────────────────────── */
+.calc-map-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Loading bar shown briefly above map */
+.map-loading-bar {
+  background: rgba(245,130,10,.15);
+  border: 1px solid rgba(245,130,10,.4);
+  color: var(--orange);
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  text-align: center;
+  transition: all .4s ease;
+}
+.map-loading-bar.map-ready {
+  background: rgba(16,185,129,.12);
+  border-color: rgba(16,185,129,.4);
+  color: #10b981;
+}
+.map-loading-bar.hidden { display: none; }
+
+/* THE MAP — always block, never display:none, explicit px height */
+#calcMap {
+  width: 100%;
+  height: 450px;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  border: 2px solid rgba(245,130,10,.35);
+  border-top: none;
+  /* NO position:relative here — let Leaflet manage its own stacking */
+  background: #e8ecf3;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  font-family: 'Nunito', sans-serif !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 10px !important;
+  font-family: 'Nunito', sans-serif !important;
+  font-size: .88rem !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2) !important;
+}
+.leaflet-control-zoom a {
+  font-weight: 800;
+  color: var(--navy) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: var(--orange) !important;
+  color: #fff !important;
+  border-color: var(--orange) !important;
+}
+.leaflet-control-attribution {
+  font-size: .65rem !important;
+}
+
+/* Status steps */
+.calc-status {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.status-step {
+  font-size: .82rem;
+  color: rgba(255,255,255,.5);
+  transition: color .3s ease;
+}
+.status-step.active  { color: var(--orange); font-weight: 700; }
+.status-step.done    { color: #10b981; font-weight: 700; }
+.status-step.failed  { color: #f87171; font-weight: 700; }
+
+.calc-free-note {
+  font-size: .74rem;
+  color: rgba(255,255,255,.38);
+  text-align: center;
+  padding: 4px 0;
+}
+
+/* ── BOOKING FORM ──────────────────────────────────────────── */
+.booking-section{background:var(--offwhite)}
+.booking-wrap{max-width:800px;margin:0 auto}
+
+.booking-form{
+  background:var(--white);border-radius:var(--r-lg);
+  padding:38px 42px;box-shadow:var(--shadow-lg);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-full{margin-bottom:18px}
+
+.form-group label{font-size:.83rem;font-weight:700;color:var(--navy)}
+.req{color:var(--orange)}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+  padding:11px 13px;border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-family:'Nunito',sans-serif;font-size:.92rem;color:var(--text);
+  background:var(--white);transition:border-color var(--transition),box-shadow var(--transition);width:100%;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-bg)}
+.form-group input.err,
+.form-group select.err{border-color:#ef4444}
+.form-group textarea{resize:vertical}
+
+.ferr{font-size:.74rem;color:#ef4444;font-weight:600;min-height:14px}
+
+.check-label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.check-label input[type=checkbox]{width:17px;height:17px;margin-top:2px;flex-shrink:0;accent-color:var(--orange)}
+.check-label span{font-size:.83rem;color:var(--muted);line-height:1.5}
+
+/* Booking success */
+.booking-success{
+  background:var(--white);border-radius:var(--r-lg);padding:56px 42px;
+  text-align:center;box-shadow:var(--shadow-lg);
+}
+.success-icon{font-size:3.4rem;margin-bottom:18px}
+.booking-success h3{
+  font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;
+  color:var(--navy);margin-bottom:12px;
+}
+.booking-success p{color:var(--muted);max-width:450px;margin:0 auto 10px}
+.success-ref{
+  background:var(--offwhite);border-radius:var(--r-sm);padding:9px 18px;
+  display:inline-block;font-size:.86rem;color:var(--navy);margin-top:8px;
+}
+.success-acts{display:flex;gap:14px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+
+/* ----- SERVICE AREA ------------------------------------- */
+.area-section{background:var(--white)}
+.area-layout{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.area-text h4{font-size:.82rem;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{
+  display:inline-block;background:var(--offwhite);color:var(--muted);
+  border:1.5px solid var(--border);border-radius:40px;padding:5px 15px;
+  font-size:.8rem;font-weight:700;transition:all var(--transition);
+}
+.chip:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-bg)}
+.chip-dark{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.chip-dark:hover{background:var(--navy-3);border-color:var(--orange);color:var(--orange)}
+.area-cta-box{background:var(--offwhite);border:1.5px solid var(--border);border-radius:var(--r-md);padding:18px 22px;margin-top:8px}
+.area-cta-box p{font-size:.88rem;color:var(--muted);margin-bottom:12px}
+.area-map-box{border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-md)}
+
+/* ----- REVIEWS ------------------------------------------ */
+.reviews-section{background:var(--offwhite)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+
+.review-card{
+  background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-md);
+  padding:26px;display:flex;flex-direction:column;gap:13px;
+  box-shadow:var(--shadow-sm);transition:all var(--transition);
+}
+.review-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--orange)}
+.stars{color:#f59e0b;font-size:1.05rem;letter-spacing:2px}
+.review-card blockquote{color:var(--muted);font-size:.88rem;line-height:1.65;font-style:italic;flex:1}
+.reviewer{display:flex;align-items:center;gap:11px;padding-top:11px;border-top:1px solid var(--border)}
+.avatar{
+  width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--white);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;flex-shrink:0;
+}
+.reviewer div{display:flex;flex-direction:column}
+.reviewer b{font-size:.88rem;color:var(--navy)}
+.reviewer span{font-size:.76rem;color:var(--muted)}
+
+.review-card--cta{background:var(--navy);border-color:var(--navy);text-align:center;align-items:center;justify-content:center}
+.review-cta-ico{font-size:2.4rem}
+.review-card--cta h4{color:var(--white);font-size:1rem;font-weight:800}
+.review-card--cta p{color:rgba(255,255,255,.65);font-style:normal}
+
+/* ----- CONTACT ------------------------------------------ */
+.contact-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-bottom:36px}
+.contact-card{
+  background:var(--offwhite);border:1.5px solid var(--border);border-radius:var(--r-md);
+  padding:26px 22px;text-align:center;display:flex;flex-direction:column;
+  align-items:center;gap:9px;box-shadow:var(--shadow-sm);transition:all var(--transition);
+}
+.contact-card:hover{border-color:var(--orange);transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.cc-ico{font-size:2.3rem}
+.contact-card h4{font-size:.97rem;font-weight:800;color:var(--navy)}
+.contact-card p{font-size:.86rem;color:var(--muted);text-align:center}
+.hours-note{font-size:.78rem!important;color:var(--muted)!important;font-style:italic}
+
+.contact-cta-banner{
+  background:linear-gradient(135deg,var(--navy),var(--navy-3));
+  border-radius:var(--r-lg);padding:42px 46px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.contact-cta-banner h3{
+  font-family:'Bebas Neue',sans-serif;font-size:1.95rem;color:var(--white);
+  letter-spacing:2px;margin-bottom:7px;
+}
+.contact-cta-banner p{color:rgba(255,255,255,.68);font-size:.93rem;max-width:380px}
+.cta-banner-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ----- FOOTER ------------------------------------------- */
+.site-footer{background:var(--navy);padding-top:56px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:38px;padding-bottom:46px;border-bottom:1px solid rgba(255,255,255,.07)}
+
+.footer-brand p{font-size:.86rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:18px}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-logo span:first-child{font-size:1.9rem}
+.footer-logo b{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:2px;color:var(--white)}
+.footer-logo small{display:block;font-size:.64rem;color:var(--orange);font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.footer-socials{display:flex;gap:9px}
+.social-ico{
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);border-radius:8px;font-size:1.05rem;
+  transition:all var(--transition);
+}
+.social-ico:hover{background:var(--orange);transform:translateY(-2px)}
+
+.footer-col h5{font-size:.78rem;font-weight:800;color:var(--white);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
+.footer-col ul{display:flex;flex-direction:column;gap:9px}
+.footer-col ul li{font-size:.86rem;color:rgba(255,255,255,.5)}
+.footer-col ul li a{color:rgba(255,255,255,.5);transition:color var(--transition)}
+.footer-col ul li a:hover{color:var(--orange)}
+
+.footer-bottom{
+  padding:20px 0;display:flex;justify-content:space-between;
+  align-items:center;gap:14px;flex-wrap:wrap;
+}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.35)}
+
+/* ----- BACK TO TOP -------------------------------------- */
+.back-to-top{
+  position:fixed;bottom:26px;right:26px;z-index:800;width:46px;height:46px;
+  background:var(--orange);color:var(--white);border-radius:50%;font-size:1.25rem;
+  font-weight:800;box-shadow:0 4px 18px rgba(245,130,10,.4);
+  transition:all var(--transition);opacity:0;pointer-events:none;transform:translateY(14px);
+}
+.back-to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-to-top:hover{background:var(--orange-dk);transform:translateY(-3px)}
+
+/* ----- SCROLL REVEAL ------------------------------------ */
+.sr{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease}
+.sr.in{opacity:1;transform:translateY(0)}
+
+/* ================================================================
+   RESPONSIVE — TABLET
+================================================================ */
+@media(max-width:1040px){
+  :root{--sec-py:68px}
+  .pricing-wrap{grid-template-columns:1fr}
+  .fleet-card{grid-template-columns:1fr}
+  .fleet-img-side{min-height:260px}
+  .fleet-info-side{padding:28px}
+  .calc-layout{grid-template-columns:1fr}
+  #calcMap{height:320px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-brand{grid-column:1/-1}
+}
+
+/* ================================================================
+   RESPONSIVE — MOBILE
+================================================================ */
+@media(max-width:768px){
+  :root{--sec-py:54px;--nav-h:64px}
+
+  /* Hamburger menu */
+  .hamburger{display:flex}
+  .nav-links{
+    position:fixed;inset:0;background:var(--navy);
+    flex-direction:column;justify-content:center;align-items:center;gap:6px;
+    transform:translateX(100%);transition:transform .35s ease;z-index:1050;
+  }
+  .nav-links.open{transform:translateX(0)}
+  .nav-link{font-size:1.2rem;padding:12px 30px;text-align:center;width:200px}
+  .nav-book-btn{font-size:1.1rem;width:auto;text-align:center}
+
+  /* Hero */
+  .hero-title{font-size:clamp(2.4rem,11vw,3.6rem)}
+  .hero-btns .btn{width:100%;justify-content:center}
+  .hero-btns{flex-direction:column}
+
+  /* Fleet */
+  .specs-grid{grid-template-columns:1fr}
+
+  /* Booking */
+  .booking-form{padding:26px 20px}
+  .form-row{grid-template-columns:1fr;gap:14px}
+
+  /* Area */
+  .area-layout{grid-template-columns:1fr}
+
+  /* Contact banner */
+  .contact-cta-banner{text-align:center;justify-content:center}
+  .cta-banner-btns{justify-content:center}
+  .contact-cta-banner p{margin:0 auto}
+
+  /* Footer */
+  .footer-grid{grid-template-columns:1fr}
+  .footer-brand{grid-column:auto}
+  .footer-bottom{flex-direction:column;text-align:center}
+
+  /* Back to top */
+  .back-to-top{bottom:16px;right:16px;width:42px;height:42px;font-size:1.1rem}
+}
+
+@media(max-width:480px){
+  .hero-stats{gap:14px}
+  .cards-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .contact-cards{grid-template-columns:1fr 1fr}
+  .price-main-card .btn-full{margin:0 18px 22px;width:calc(100% - 36px)}
+  .price-list{padding:20px 18px}
+  .formula-box{margin:0 18px 18px}
+  .success-acts{flex-direction:column;align-items:center}
+}
+
+@media(max-width:360px){
+  .contact-cards{grid-template-columns:1fr}
+}
+
+/* ================================================================
+   CALCULATOR — FREE / NO API KEY (OpenStreetMap + OSRM)
+================================================================ */
+
+/* Autocomplete dropdown */
+.autocomplete-wrap { position: relative; }
+
+.suggest-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0; right: 0;
+  background: #fff;
+  border: 1.5px solid var(--orange);
+  border-radius: var(--r-sm);
+  z-index: 500;
+  max-height: 220px;
+  overflow-y: auto;
+  box-shadow: var(--shadow-md);
+  list-style: none;
+  padding: 4px 0;
+}
+
+.suggest-list li {
+  padding: 10px 14px;
+  font-size: .87rem;
+  color: var(--text);
+  cursor: pointer;
+  line-height: 1.4;
+  transition: background var(--transition);
+  border-bottom: 1px solid var(--border);
+}
+.suggest-list li:last-child { border-bottom: none; }
+.suggest-list li:hover,
+.suggest-list li.active { background: var(--orange-bg); color: var(--navy); }
+.suggest-list li b { color: var(--orange); font-weight: 800; }
+
+/* Free badge */
+.calc-free-badge {
+  font-size: .76rem;
+  color: rgba(255,255,255,.45);
+  text-align: center;
+  padding: 6px 0 2px;
+}
+
+/* Small result value */
+.r-small { font-size: .8rem !important; font-weight: 600 !important; color: rgba(255,255,255,.7) !important; }
+
+/* Leaflet overrides — let Leaflet manage its own dimensions */
+#calcMap .leaflet-container {
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+}
+/* Leaflet popup styling */
+#calcMap .leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .88rem;
+  box-shadow: 0 4px 20px rgba(10,22,40,.25);
+}
+#calcMap .leaflet-popup-tip { background: #fff; }
+/* Attribution text size */
+.leaflet-control-attribution {
+  font-size: .65rem !important;
+  background: rgba(255,255,255,.75) !important;
+}
+/* Zoom control styling */
+#calcMap .leaflet-control-zoom a {
+  font-weight: 800;
+  color: var(--navy);
+}
+#calcMap .leaflet-control-zoom a:hover {
+  background: var(--orange);
+  color: #fff;
+  border-color: var(--orange);
+}
+
+/* ================================================================
+   BOOKING FORM — Estimated Distance & Price fields
+================================================================ */
+.est-row { margin-bottom: 6px; }
+
+.est-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.est-field-wrap .calc-input,
+.est-field-wrap input { flex: 1; }
+
+.est-tag {
+  position: absolute;
+  right: 12px;
+  font-size: .8rem;
+  font-weight: 800;
+  color: var(--orange);
+  pointer-events: none;
+}
+
+.input-readonly {
+  background: var(--offwhite) !important;
+  color: var(--navy) !important;
+  cursor: default !important;
+  font-weight: 700 !important;
+}
+.input-readonly:focus { box-shadow: none !important; border-color: var(--border) !important; }
+
+.input-price {
+  color: var(--orange) !important;
+  font-size: 1.05rem !important;
+  font-weight: 900 !important;
+}
+
+.est-hint {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  background: var(--offwhite);
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--orange);
+}
+.est-hint a {
+  color: var(--orange);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.est-hint.filled {
+  background: rgba(245,130,10,.08);
+  color: var(--navy);
+  border-left-color: #10b981;
+}
+
+/* ================================================================
+   BOOKING SUCCESS — Summary Card
+================================================================ */
+.booking-summary {
+  background: var(--offwhite);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 22px 26px;
+  margin: 20px auto;
+  max-width: 520px;
+  text-align: left;
+}
+.booking-summary h5 {
+  font-size: .9rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 14px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.summary-grid { display: flex; flex-direction: column; gap: 10px; }
+
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: .86rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.sum-row:last-child { border-bottom: none; padding-bottom: 0; }
+.sum-row span { color: var(--muted); flex-shrink: 0; }
+.sum-row strong { color: var(--navy); text-align: right; font-weight: 700; }
+.sum-row--km strong { color: var(--navy); }
+.sum-row--price strong {
+  color: var(--orange);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .calc-map-overlay { border-radius: 12px; }
+  #calcMap { height: 320px; }
+}
+@media (max-width: 480px) {
+  #calcMap { height: 280px; }
+  .booking-summary { padding: 16px; }
+  .sum-row { flex-direction: column; gap: 2px; }
+  .sum-row strong { text-align: left; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     HEADER / NAVIGATION
+================================================================ -->
+<header id="header">
+  <nav class="navbar container">
+
+    <a href="#home" class="logo">
+      <span class="logo-emoji">🚐</span>
+      <div>
+        <span class="logo-name">JR Dacutanan</span>
+        <span class="logo-tagline">L300 Rental Services</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home"         class="nav-link">Home</a></li>
+      <li><a href="#services"     class="nav-link">Services</a></li>
+      <li><a href="#fleet"        class="nav-link">Fleet</a></li>
+      <li><a href="#pricing"      class="nav-link">Pricing</a></li>
+      <li><a href="#service-area" class="nav-link">Service Area</a></li>
+      <li><a href="#reviews"      class="nav-link">Reviews</a></li>
+      <li><a href="#contact"      class="nav-link">Contact</a></li>
+      <li><a href="#booking"      class="nav-link nav-book-btn">Book Now</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+  </nav>
+</header>
+
+<!-- ================================================================
+     HERO SECTION
+================================================================ -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-inner">
+    <span class="hero-badge">📍 Serving Bulacan &amp; Nearby Areas</span>
+    <h1 class="hero-title">
+      Affordable &amp; Reliable<br>
+      <em class="hero-accent">L300 Rental</em><br>
+      Service
+    </h1>
+    <p class="hero-sub">Perfect for moving, delivery, hauling, and transport.<br>Trusted by hundreds of families and businesses.</p>
+    <div class="hero-btns">
+      <a href="#booking"          class="btn btn-orange btn-lg">📋 Book Now</a>
+      <a href="tel:+639XXXXXXXXX" class="btn btn-ghost  btn-lg">📞 Call Now</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>500+</b><span>Happy Clients</span></div>
+      <div class="hstat-sep"></div>
+      <div class="hstat"><b>5 Yrs</b><span>Experience</span></div>
+      <div class="hstat-sep"></div>
+      <div class="hstat"><b>24/7</b><span>Available</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SERVICES SECTION
+================================================================ -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">What We Offer</span>
+      <h2>Our Services</h2>
+      <p>Complete transport &amp; hauling solutions for homes and businesses across Bulacan.</p>
+    </div>
+    <div class="cards-grid">
+
+      <article class="card svc-card">
+        <div class="card-icon">🏠</div>
+        <h3>House Moving</h3>
+        <p>Relocating your home? We handle your belongings with care from loading to delivery at your new place.</p>
+        <a href="#booking" class="btn btn-outline svc-btn" data-cargo="House Moving">Book This Service</a>
+      </article>
+
+      <article class="card svc-card">
+        <div class="card-icon">🛋️</div>
+        <h3>Furniture Delivery</h3>
+        <p>Safe and secure transport of sofas, cabinets, beds, and all types of furniture right to your door.</p>
+        <a href="#booking" class="btn btn-outline svc-btn" data-cargo="Furniture Delivery">Book This Service</a>
+      </article>
+
+      <article class="card svc-card">
+        <div class="card-icon">📦</div>
+        <h3>Appliance Transport</h3>
+        <p>Moving refrigerators, washing machines, and electronics? We transport them safely without damage.</p>
+        <a href="#booking" class="btn btn-outline svc-btn" data-cargo="Appliance Transport">Book This Service</a>
+      </article>
+
+      <article class="card svc-card">
+        <div class="card-icon">🧱</div>
+        <h3>Construction Hauling</h3>
+        <p>Sand, gravel, hollow blocks, lumber — our L300 can handle your construction material deliveries.</p>
+        <a href="#booking" class="btn btn-outline svc-btn" data-cargo="Construction Materials">Book This Service</a>
+      </article>
+
+      <article class="card svc-card">
+        <div class="card-icon">🏪</div>
+        <h3>Business Delivery</h3>
+        <p>Resellers, market vendors, online sellers — reliable cargo delivery that keeps your business moving.</p>
+        <a href="#booking" class="btn btn-outline svc-btn" data-cargo="Small Business Delivery">Book This Service</a>
+      </article>
+
+      <article class="card svc-card svc-card--dark">
+        <div class="card-icon">✨</div>
+        <h3>Need Something Else?</h3>
+        <p>Have a unique transport need? Contact us and we'll find the best solution for you.</p>
+        <a href="#contact" class="btn btn-orange">Contact Us</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FLEET SECTION
+================================================================ -->
+<section id="fleet" class="section fleet-section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Our Vehicle</span>
+      <h2>Our Fleet</h2>
+      <p>We operate a well-maintained Mitsubishi L300 — ideal for a wide range of hauling and transport needs.</p>
+    </div>
+
+    <div class="fleet-card">
+      <div class="fleet-img-side">
+        <img
+          src="images/l300-vehicle.jpg"
+          alt="Mitsubishi L300 Cargo Van for Hire"
+          class="fleet-photo"
+          id="fleetPhoto"
+        />
+        <!-- Shown if photo fails to load -->
+        <div class="fleet-fallback" id="fleetFallback">
+          <span>🚐</span>
+          <p>Mitsubishi L300</p>
+          <small>Photo coming soon</small>
+        </div>
+        <span class="fleet-avail-badge">✅ Available Now</span>
+      </div>
+
+      <div class="fleet-info-side">
+        <h3>Mitsubishi L300</h3>
+        <p class="fleet-sub">The workhorse of Philippine transport &amp; hauling</p>
+        <div class="specs-grid">
+          <div class="spec-item"><span>📦</span><div><b>Cargo Capacity</b><em>Up to 1,000 kg payload</em></div></div>
+          <div class="spec-item"><span>📐</span><div><b>Cargo Dimensions</b><em>~2.3m L × 1.5m W × 1.5m H</em></div></div>
+          <div class="spec-item"><span>⛽</span><div><b>Fuel Type</b><em>Diesel — efficient for long routes</em></div></div>
+          <div class="spec-item"><span>🛡️</span><div><b>Condition</b><em>Well-maintained, regularly serviced</em></div></div>
+          <div class="spec-item"><span>🗺️</span><div><b>Coverage</b><em>Bulacan &amp; nearby provinces</em></div></div>
+          <div class="spec-item"><span>👷</span><div><b>Helper Available</b><em>Add-on at ₱300 per trip</em></div></div>
+        </div>
+        <a href="#booking" class="btn btn-orange">Book This Vehicle</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     PRICING SECTION
+================================================================ -->
+<section id="pricing" class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Transparent Rates</span>
+      <h2>Pricing</h2>
+      <p>No hidden charges. Simple, honest pricing based on distance and service.</p>
+    </div>
+
+    <div class="pricing-wrap">
+
+      <div class="price-main-card">
+        <div class="price-card-head">
+          <span class="price-badge">Standard Rate</span>
+          <div class="price-big">₱1,000 <small>base rate</small></div>
+        </div>
+        <ul class="price-list">
+          <li><span>✅</span><div><b>Base Rate</b><em>₱1,000 flat (covers mobilization)</em></div></li>
+          <li><span>📏</span><div><b>Per Kilometer</b><em>+ ₱25 per km, pickup to drop-off</em></div></li>
+          <li><span>👷</span><div><b>Helper Add-on</b><em>+ ₱300 per helper per trip</em></div></li>
+          <li><span>💯</span><div><b>No Hidden Fees</b><em>What you see is what you pay</em></div></li>
+        </ul>
+        <div class="formula-box">
+          <p>💡 <b>Price Formula</b></p>
+          <code>Total = ₱1,000 + (Distance in KM × ₱25)</code>
+        </div>
+        <a href="#booking" class="btn btn-orange btn-full">Request Booking</a>
+      </div>
+
+      <div class="price-side">
+        <div class="info-card">
+          <h5>✅ What's Included</h5>
+          <ul>
+            <li>Driver &amp; fuel</li>
+            <li>One loading / unloading stop</li>
+            <li>Covered cargo area</li>
+            <li>Safe handling of items</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h5>➕ Optional Add-ons</h5>
+          <ul>
+            <li>Helper — ₱300 each</li>
+            <li>Waiting time (negotiable)</li>
+            <li>Multi-stop trips available</li>
+          </ul>
+        </div>
+        <div class="info-card info-card--dark">
+          <h5>🧮 Get an Instant Estimate</h5>
+          <p>Use our distance calculator below for a quick price estimate.</p>
+          <a href="#calculator" class="btn btn-outline-white">Calculate Price ↓</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     DISTANCE & PRICE CALCULATOR
+     OpenStreetMap + OSRM — 100% FREE, No API Key
+================================================================ -->
+<section id="calculator" class="section calc-section">
+  <div class="container">
+    <div class="sec-head sec-head--light">
+      <span class="sec-tag">Price Estimator</span>
+      <h2>Distance &amp; Price Calculator</h2>
+      <p>Type your locations below — the map will show the real driving route and price instantly.</p>
+    </div>
+
+    <div class="calc-layout">
+
+      <!-- LEFT: Inputs + Results -->
+      <div class="calc-form-panel">
+
+        <div class="calc-field">
+          <label for="calcPickup">📍 Pickup Location</label>
+          <div class="autocomplete-wrap">
+            <input type="text" id="calcPickup" class="calc-input"
+              placeholder="e.g. Malolos, Bulacan" autocomplete="off" />
+            <ul class="suggest-list hidden" id="pickupSuggest"></ul>
+          </div>
+        </div>
+
+        <div class="calc-field">
+          <label for="calcDropoff">🏁 Drop-off Location</label>
+          <div class="autocomplete-wrap">
+            <input type="text" id="calcDropoff" class="calc-input"
+              placeholder="e.g. Meycauayan, Bulacan" autocomplete="off" />
+            <ul class="suggest-list hidden" id="dropoffSuggest"></ul>
+          </div>
+        </div>
+
+        <button id="calcBtn" class="btn btn-orange btn-full" type="button">
+          <span id="calcBtnLabel">🧮 Calculate Price</span>
+          <span id="calcBtnSpinner" class="spinner hidden"></span>
+        </button>
+
+        <!-- Step-by-step status (visible while calculating) -->
+        <div id="calcStatus" class="calc-status hidden">
+          <div class="status-step" id="step1">⏳ Finding pickup location…</div>
+          <div class="status-step" id="step2">⏳ Finding drop-off location…</div>
+          <div class="status-step" id="step3">⏳ Calculating driving route…</div>
+        </div>
+
+        <!-- Result box -->
+        <div id="calcResult" class="calc-result hidden">
+          <div class="result-rows">
+            <div class="result-row"><span class="r-label">📍 From</span><span class="r-val r-small" id="rFrom">—</span></div>
+            <div class="result-row"><span class="r-label">🏁 To</span><span class="r-val r-small" id="rTo">—</span></div>
+            <div class="result-row"><span class="r-label">📏 Driving Distance</span><span class="r-val" id="rDistance">—</span></div>
+            <div class="result-row"><span class="r-label">⏱️ Est. Travel Time</span><span class="r-val" id="rDuration">—</span></div>
+            <div class="result-row result-row--price">
+              <span class="r-label">💰 Estimated Price</span>
+              <span class="r-val r-price" id="rPrice">₱—</span>
+            </div>
+          </div>
+          <p class="result-note">* ₱1,000 base rate + ₱25/km. Helper (₱300) not included.</p>
+          <a href="#booking" id="calcBookNow" class="btn btn-orange btn-full">📋 Book Now at This Rate</a>
+        </div>
+
+        <!-- Error box -->
+        <div id="calcError" class="calc-error hidden">
+          <span>⚠️</span><span id="calcErrorText"></span>
+        </div>
+
+        <p class="calc-free-note">✅ Powered by OpenStreetMap &amp; OSRM — 100% Free, No API Key</p>
+
+      </div>
+
+      <!-- RIGHT: Map — always visible, boots on page load -->
+      <div class="calc-map-panel">
+        <div id="mapStatus" class="map-loading-bar">🔄 Loading map…</div>
+        <div id="calcMap"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     ONLINE BOOKING FORM
+================================================================ -->
+<section id="booking" class="section booking-section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Schedule a Trip</span>
+      <h2>Online Booking</h2>
+      <p>Fill out the form below and we'll confirm your booking within a few hours.</p>
+    </div>
+
+    <div class="booking-wrap">
+
+      <!-- Booking Form -->
+      <form id="bookingForm" class="booking-form" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bName">👤 Full Name <span class="req">*</span></label>
+            <input type="text" id="bName" placeholder="Juan Dela Cruz" />
+            <span class="ferr" id="err-bName"></span>
+          </div>
+          <div class="form-group">
+            <label for="bPhone">📞 Phone Number <span class="req">*</span></label>
+            <input type="tel" id="bPhone" placeholder="09XX-XXX-XXXX" />
+            <span class="ferr" id="err-bPhone"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bEmail">✉️ Email Address</label>
+            <input type="email" id="bEmail" placeholder="juan@email.com" />
+            <span class="ferr" id="err-bEmail"></span>
+          </div>
+          <div class="form-group">
+            <label for="bCargo">📦 Cargo Type <span class="req">*</span></label>
+            <select id="bCargo">
+              <option value="">— Select cargo type —</option>
+              <option value="House Moving">House Moving</option>
+              <option value="Furniture Delivery">Furniture Delivery</option>
+              <option value="Appliance Transport">Appliance Transport</option>
+              <option value="Construction Materials">Construction Material Hauling</option>
+              <option value="Small Business Delivery">Small Business Delivery</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="ferr" id="err-bCargo"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bPickup">📍 Pickup Location <span class="req">*</span></label>
+            <input type="text" id="bPickup" placeholder="Barangay, City, Province" />
+            <span class="ferr" id="err-bPickup"></span>
+          </div>
+          <div class="form-group">
+            <label for="bDropoff">🏁 Drop-off Location <span class="req">*</span></label>
+            <input type="text" id="bDropoff" placeholder="Barangay, City, Province" />
+            <span class="ferr" id="err-bDropoff"></span>
+          </div>
+        </div>
+
+        <!-- Auto-filled from calculator -->
+        <div class="form-row est-row" id="estRow">
+          <div class="form-group">
+            <label for="bEstKm">📏 Estimated Distance</label>
+            <div class="est-field-wrap">
+              <input type="text" id="bEstKm" placeholder="Auto-filled from calculator" readonly class="input-readonly" />
+              <span class="est-tag">km</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bEstPrice">💰 Estimated Price</label>
+            <div class="est-field-wrap">
+              <input type="text" id="bEstPrice" placeholder="Auto-filled from calculator" readonly class="input-readonly input-price" />
+            </div>
+          </div>
+        </div>
+        <p class="est-hint" id="estHint">💡 Use the <a href="#calculator">Price Calculator</a> above to auto-fill the distance and price estimate.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bDate">📅 Preferred Date <span class="req">*</span></label>
+            <input type="date" id="bDate" />
+            <span class="ferr" id="err-bDate"></span>
+          </div>
+          <div class="form-group">
+            <label for="bTime">🕐 Preferred Time <span class="req">*</span></label>
+            <input type="time" id="bTime" />
+            <span class="ferr" id="err-bTime"></span>
+          </div>
+        </div>
+
+        <div class="form-group form-full">
+          <label for="bNotes">📝 Additional Notes</label>
+          <textarea id="bNotes" rows="4" placeholder="Number of items, floor level, special instructions, etc."></textarea>
+        </div>
+
+        <div class="form-group form-full">
+          <label class="check-label">
+            <input type="checkbox" id="bConsent" />
+            <span>I agree to be contacted by JR Dacutanan L300 Rental Services regarding my booking request.</span>
+          </label>
+          <span class="ferr" id="err-bConsent"></span>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-orange btn-lg btn-full">
+          <span id="submitLabel">Submit Booking Request</span>
+          <span id="submitSpinner" class="spinner hidden" aria-hidden="true"></span>
+        </button>
+
+      </form>
+
+      <!-- Success Message (hidden until form submitted) -->
+      <div id="bookingSuccess" class="booking-success hidden" role="status">
+        <div class="success-icon">✅</div>
+        <h3>Booking Request Received!</h3>
+        <p>Your booking request has been received. <strong>JR Dacutanan L300 Rental Services</strong> will contact you shortly to confirm your schedule.</p>
+
+        <!-- Booking Summary Card -->
+        <div class="booking-summary" id="bookingSummary">
+          <h5>📋 Booking Summary</h5>
+          <div class="summary-grid">
+            <div class="sum-row"><span>👤 Name</span><strong id="sumName">—</strong></div>
+            <div class="sum-row"><span>📞 Phone</span><strong id="sumPhone">—</strong></div>
+            <div class="sum-row"><span>📦 Cargo</span><strong id="sumCargo">—</strong></div>
+            <div class="sum-row"><span>📍 Pickup</span><strong id="sumPickup">—</strong></div>
+            <div class="sum-row"><span>🏁 Drop-off</span><strong id="sumDropoff">—</strong></div>
+            <div class="sum-row"><span>📅 Date &amp; Time</span><strong id="sumDateTime">—</strong></div>
+            <div class="sum-row sum-row--km" id="sumKmRow"><span>📏 Est. Distance</span><strong id="sumKm">—</strong></div>
+            <div class="sum-row sum-row--price" id="sumPriceRow"><span>💰 Est. Price</span><strong id="sumPrice">—</strong></div>
+          </div>
+        </div>
+
+        <p class="success-ref">Reference #: <strong id="bookingRef"></strong></p>
+        <div class="success-acts">
+          <button id="newBookingBtn" class="btn btn-outline">Submit Another Booking</button>
+          <a href="tel:+639XXXXXXXXX" class="btn btn-orange">📞 Call Us Now</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SERVICE AREA
+================================================================ -->
+<section id="service-area" class="section area-section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Where We Go</span>
+      <h2>Service Area</h2>
+      <p>Primarily serving Bulacan and nearby provinces. Contact us for areas not listed.</p>
+    </div>
+
+    <div class="area-layout">
+      <div class="area-text">
+        <h4>📍 Primary Coverage — Bulacan</h4>
+        <div class="chip-wrap">
+          <span class="chip chip-dark">Malolos City</span>
+          <span class="chip chip-dark">Meycauayan City</span>
+          <span class="chip chip-dark">San Jose del Monte</span>
+          <span class="chip chip-dark">Marilao</span>
+          <span class="chip chip-dark">Bocaue</span>
+          <span class="chip chip-dark">Balagtas</span>
+          <span class="chip chip-dark">Guiguinto</span>
+          <span class="chip chip-dark">Plaridel</span>
+          <span class="chip chip-dark">Pulilan</span>
+          <span class="chip chip-dark">Calumpit</span>
+          <span class="chip chip-dark">Hagonoy</span>
+          <span class="chip chip-dark">Paombong</span>
+        </div>
+        <h4>🗺️ Also Serving Nearby Areas</h4>
+        <div class="chip-wrap">
+          <span class="chip">Metro Manila</span>
+          <span class="chip">Pampanga</span>
+          <span class="chip">Nueva Ecija</span>
+          <span class="chip">Bataan</span>
+          <span class="chip">Cavite</span>
+        </div>
+        <div class="area-cta-box">
+          <p>Don't see your area? <strong>Ask us — we may still serve you!</strong></p>
+          <a href="#contact" class="btn btn-outline">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="area-map-box">
+        <iframe
+          title="Service Area — Bulacan, Philippines"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d123978.0!2d120.8829!3d14.7942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b173b07c1e95%3A0x6f5b8e0c4f7cdb95!2sBulacan!5e0!3m2!1sen!2sph!4v1710000000000!5m2!1sen!2sph"
+          width="100%"
+          height="400"
+          style="border:0;border-radius:14px;display:block;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     CUSTOMER REVIEWS
+================================================================ -->
+<section id="reviews" class="section reviews-section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Client Feedback</span>
+      <h2>What Our Clients Say</h2>
+      <p>Hundreds of satisfied customers trust JR Dacutanan for their transport needs.</p>
+    </div>
+
+    <div class="reviews-grid">
+
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Excellent service! They moved all our furniture from Dagupan to Urdaneta without any damage. Very professional and on time. Will definitely hire again!"</blockquote>
+        <div class="reviewer"><div class="avatar">MA</div><div><b>Maria A.</b><span>Dagupan City</span></div></div>
+      </article>
+
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Nagamit ko ang serbisyo nila para sa aking business. Mabilis, maayos, at abot-kaya ang presyo. Highly recommended sa lahat ng naghahanap ng cargo van!"</blockquote>
+        <div class="reviewer"><div class="avatar">RC</div><div><b>Ramon C.</b><span>San Carlos City</span></div></div>
+      </article>
+
+      <article class="review-card">
+        <div class="stars">★★★★☆</div>
+        <blockquote>"Used them to haul construction materials for our new house. Driver was courteous and careful. Price is very fair. Only took one trip for everything!"</blockquote>
+        <div class="reviewer"><div class="avatar">JB</div><div><b>Jose B.</b><span>Lingayen</span></div></div>
+      </article>
+
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Sobrang ayos ng serbisyo! Nag-move kami ng buong bahay — sofa, ref, washing machine, lahat. Safe na dumating lahat. Salamat JR Dacutanan!"</blockquote>
+        <div class="reviewer"><div class="avatar">LT</div><div><b>Lorna T.</b><span>Calasiao</span></div></div>
+      </article>
+
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Reliable and affordable. I've used their service 3 times for my online selling business. Never had an issue. Driver is always helpful!"</blockquote>
+        <div class="reviewer"><div class="avatar">AS</div><div><b>Ana S.</b><span>Alaminos</span></div></div>
+      </article>
+
+      <article class="review-card review-card--cta">
+        <div class="review-cta-ico">⭐</div>
+        <h4>Happy with our service?</h4>
+        <p>We'd love to hear your feedback!</p>
+        <a href="tel:+639XXXXXXXXX" class="btn btn-outline">Call &amp; Give Feedback</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CONTACT SECTION
+================================================================ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Get In Touch</span>
+      <h2>Contact Us</h2>
+      <p>We're ready to serve you. Reach out anytime!</p>
+    </div>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="cc-ico">📞</div>
+        <h4>Phone / Call</h4>
+        <p>+63 9XX-XXX-XXXX</p>
+        <a href="tel:+639XXXXXXXXX" class="btn btn-orange">Call Now</a>
+      </div>
+      <div class="contact-card">
+        <div class="cc-ico">💬</div>
+        <h4>Facebook Messenger</h4>
+        <p>JR Dacutanan L300 Rental</p>
+        <a href="https://m.me/JRDacutananL300" target="_blank" rel="noopener noreferrer" class="btn btn-orange">Message Us</a>
+      </div>
+      <div class="contact-card">
+        <div class="cc-ico">✉️</div>
+        <h4>Email</h4>
+        <p>jrdacutanan.l300@gmail.com</p>
+        <a href="mailto:jrdacutanan.l300@gmail.com" class="btn btn-orange">Send Email</a>
+      </div>
+      <div class="contact-card">
+        <div class="cc-ico">🕐</div>
+        <h4>Business Hours</h4>
+        <p>Mon – Sat | 6:00 AM – 8:00 PM</p>
+        <p class="hours-note">Sunday by appointment</p>
+      </div>
+    </div>
+
+    <div class="contact-cta-banner">
+      <div>
+        <h3>Ready to book a trip?</h3>
+        <p>Schedule your transport today and enjoy hassle-free service across Bulacan.</p>
+      </div>
+      <div class="cta-banner-btns">
+        <a href="#booking"          class="btn btn-orange btn-lg">📋 Book Now</a>
+        <a href="tel:+639XXXXXXXXX" class="btn btn-ghost  btn-lg">📞 Call Now</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span>🚐</span>
+          <div>
+            <b>JR Dacutanan</b>
+            <small>L300 Rental Services</small>
+          </div>
+        </div>
+        <p>Affordable and reliable transport solutions for homes and businesses across Bulacan and nearby provinces since 2019.</p>
+        <div class="footer-socials">
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="social-ico">📘</a>
+          <a href="https://m.me/"        target="_blank" rel="noopener" aria-label="Messenger" class="social-ico">💬</a>
+          <a href="tel:+639XXXXXXXXX"    aria-label="Call" class="social-ico">📞</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#fleet">Fleet</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#calculator">Price Calculator</a></li>
+          <li><a href="#booking">Book Now</a></li>
+          <li><a href="#service-area">Service Area</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Our Services</h5>
+        <ul>
+          <li>House Moving</li>
+          <li>Furniture Delivery</li>
+          <li>Appliance Transport</li>
+          <li>Construction Hauling</li>
+          <li>Business Delivery</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact Info</h5>
+        <ul>
+          <li>📞 +63 9XX-XXX-XXXX</li>
+          <li>✉️ jrdacutanan.l300@gmail.com</li>
+          <li>📍 Bulacan, Philippines</li>
+          <li>🕐 Mon–Sat: 6:00 AM – 8:00 PM</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 JR Dacutanan L300 Rental Services. All rights reserved.</p>
+      <p>Serving Bulacan with pride 🇵🇭</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- Leaflet JS — free map, no API key needed -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+  /* Fallback: if cdnjs failed, try jsdelivr */
+  if (typeof L === 'undefined') {
+    document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"><\/script>');
+  }
+</script>
+<script>
+/**
+ * JR Dacutanan L300 Rental Services
+ * Map: Leaflet + OpenStreetMap tiles (free, no API key)
+ * Routing: OSRM (free, no API key)
+ * Geocoding: Nominatim (free, no API key)
+ */
+
+/* ── PRICING ───────────────────────────────────────── */
+var BASE_RATE = 1000;
+var PER_KM    = 25;
+
+/* ── API ENDPOINTS ─────────────────────────────────── */
+var NOMINATIM = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ph&q=';
+var OSRM      = 'https://router.project-osrm.org/route/v1/driving/';
+var SUGGEST   = 'https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=ph&q=';
+
+/* ── MAP GLOBALS ───────────────────────────────────── */
+var MAP       = null;
+var routeLine = null;
+var pinA      = null;
+var pinB      = null;
+
+/* ── GEOCODE CACHE ─────────────────────────────────── */
+var CACHE = {};
+
+/* ================================================================
+   BOOT MAP — called from window.onload so Leaflet JS is 100% ready
+   and #calcMap has real pixel dimensions in the rendered page.
+================================================================ */
+function bootMap() {
+  var el = document.getElementById('calcMap');
+  if (!el) return;
+
+  /* Retry up to 15 times (3 seconds) waiting for Leaflet to parse */
+  if (typeof L === 'undefined') {
+    bootMap._tries = (bootMap._tries || 0) + 1;
+    if (bootMap._tries < 15) {
+      setTimeout(bootMap, 200);
+      return;
+    }
+    setMapStatus('❌ Map library could not load. Please check your internet and refresh.', 'error');
+    return;
+  }
+
+  try {
+    MAP = L.map('calcMap', {
+      center:          [14.79, 120.88],
+      zoom:            11,
+      scrollWheelZoom: false
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
+    }).addTo(MAP);
+
+    MAP.invalidateSize();
+    setMapStatus('✅ Map loaded — enter locations above to see your route', 'ready');
+
+  } catch (e) {
+    setMapStatus('❌ Map error: ' + e.message, 'error');
+  }
+}
+
+function setMapStatus(msg, state) {
+  var bar = document.getElementById('mapStatus');
+  if (!bar) return;
+  bar.textContent = msg;
+  if (state === 'ready')   { bar.className = 'map-loading-bar map-ready'; }
+  else if (state === 'error') { bar.className = 'map-loading-bar'; bar.style.color='#f87171'; bar.style.borderColor='rgba(248,113,113,.4)'; }
+  else                     { bar.className = 'map-loading-bar'; }
+}
+
+/* ================================================================
+   GEOCODE a single address → { lat, lon, display_name }
+================================================================ */
+function geocode(address, done) {
+  var k = address.toLowerCase().trim();
+  if (CACHE[k]) { done(null, CACHE[k]); return; }
+
+  fetch(NOMINATIM + encodeURIComponent(address), {
+    headers: { 'Accept-Language': 'en' }
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    if (!data || !data.length) { done('Location not found: "' + address + '"'); return; }
+    var r = { lat: +data[0].lat, lon: +data[0].lon, name: data[0].display_name };
+    CACHE[k] = r;
+    done(null, r);
+  })
+  .catch(function() { done('Network error geocoding "' + address + '". Check internet connection.'); });
+}
+
+/* ================================================================
+   OSRM ROUTE → { distM, durS, coords[[lon,lat]…] }
+================================================================ */
+function route(lonA, latA, lonB, latB, done) {
+  var url = OSRM + lonA+','+latA+';'+lonB+','+latB+'?overview=full&geometries=geojson';
+  fetch(url)
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    if (!d || d.code !== 'Ok' || !d.routes.length) { done('No driving route found between these locations.'); return; }
+    done(null, {
+      distM:  d.routes[0].distance,
+      durS:   d.routes[0].duration,
+      coords: d.routes[0].geometry.coordinates   /* [[lon,lat]…] */
+    });
+  })
+  .catch(function() { done('Network error fetching route. Check internet connection.'); });
+}
+
+/* ================================================================
+   STEP STATUS HELPERS
+================================================================ */
+function stepSet(id, state, text) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var icons = { wait: '⏳', active: '🔄', done: '✅', fail: '❌' };
+  el.textContent = (icons[state] || '') + ' ' + text;
+  el.className = 'status-step ' + (state === 'active' ? 'active' : state === 'done' ? 'done' : state === 'fail' ? 'failed' : '');
+}
+
+function stepsReset() {
+  stepSet('step1', 'wait', 'Finding pickup location…');
+  stepSet('step2', 'wait', 'Finding drop-off location…');
+  stepSet('step3', 'wait', 'Calculating driving route…');
+}
+
+/* ================================================================
+   MAIN CALCULATE
+================================================================ */
+function doCalculate() {
+  var pickup  = (document.getElementById('calcPickup')  || {}).value || '';
+  var dropoff = (document.getElementById('calcDropoff') || {}).value || '';
+  pickup  = pickup.trim();
+  dropoff = dropoff.trim();
+
+  /* Hide previous results */
+  hide('calcResult');
+  hide('calcError');
+  hide('calcStatus');
+
+  if (!pickup)  { showErr('Please enter a Pickup Location.');   return; }
+  if (!dropoff) { showErr('Please enter a Drop-off Location.'); return; }
+  if (pickup.toLowerCase() === dropoff.toLowerCase()) { showErr('Pickup and drop-off cannot be the same.'); return; }
+
+  /* Show status panel */
+  show('calcStatus');
+  stepsReset();
+  setBusy(true, 'Calculating…');
+
+  closeSuggest('pickupSuggest');
+  closeSuggest('dropoffSuggest');
+
+  /* Step 1 — geocode pickup */
+  stepSet('step1', 'active', 'Finding pickup: ' + pickup);
+
+  geocode(pickup, function(err, locA) {
+    if (err) {
+      stepSet('step1', 'fail', err);
+      setBusy(false);
+      showErr(err + '. Tip: add "Bulacan" e.g. "Malolos, Bulacan"');
+      return;
+    }
+    stepSet('step1', 'done', 'Found: ' + shortName(locA.name));
+
+    /* Step 2 — geocode dropoff */
+    stepSet('step2', 'active', 'Finding drop-off: ' + dropoff);
+
+    geocode(dropoff, function(err2, locB) {
+      if (err2) {
+        stepSet('step2', 'fail', err2);
+        setBusy(false);
+        showErr(err2 + '. Tip: add "Bulacan" e.g. "Meycauayan, Bulacan"');
+        return;
+      }
+      stepSet('step2', 'done', 'Found: ' + shortName(locB.name));
+
+      /* Step 3 — OSRM route */
+      stepSet('step3', 'active', 'Calculating driving distance…');
+
+      route(locA.lon, locA.lat, locB.lon, locB.lat, function(err3, rt) {
+        setBusy(false);
+        if (err3) {
+          stepSet('step3', 'fail', err3);
+          showErr(err3);
+          return;
+        }
+
+        var km    = rt.distM / 1000;
+        var price = BASE_RATE + Math.ceil(km) * PER_KM;
+
+        stepSet('step3', 'done', 'Route found: ' + km.toFixed(1) + ' km');
+
+        /* Populate results */
+        setText('rFrom',     shortName(locA.name));
+        setText('rTo',       shortName(locB.name));
+        setText('rDistance', km.toFixed(1) + ' km');
+        setText('rDuration', fmtSec(rt.durS));
+        setText('rPrice',    '₱' + price.toLocaleString());
+
+        /* Store for booking pre-fill */
+        var btn = document.getElementById('calcBookNow');
+        if (btn) { btn.dataset.pickup=pickup; btn.dataset.dropoff=dropoff; btn.dataset.km=km.toFixed(1); btn.dataset.price=price; }
+
+        show('calcResult');
+
+        /* Draw on map */
+        drawRoute(locA, locB, rt.coords);
+      });
+    });
+  });
+}
+
+/* ================================================================
+   DRAW ROUTE
+================================================================ */
+function drawRoute(locA, locB, coords) {
+  if (!MAP) return;
+
+  /* Remove old */
+  if (routeLine) { MAP.removeLayer(routeLine); routeLine = null; }
+  if (pinA)      { MAP.removeLayer(pinA);      pinA      = null; }
+  if (pinB)      { MAP.removeLayer(pinB);      pinB      = null; }
+
+  /* Pin factory */
+  function pin(label, bg, border) {
+    return L.divIcon({
+      className: '',
+      html: '<div style="background:'+bg+';color:#fff;width:36px;height:36px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;box-shadow:0 2px 12px rgba(0,0,0,.45);border:3px solid '+border+'"><span style="transform:rotate(45deg)">'+label+'</span></div>',
+      iconSize:[36,36], iconAnchor:[18,36], popupAnchor:[0,-40]
+    });
+  }
+
+  pinA = L.marker([locA.lat, locA.lon], { icon: pin('A','#f5820a','#fff') })
+    .addTo(MAP)
+    .bindPopup('<b style="color:#f5820a">📍 Pickup</b><br>' + shortName(locA.name));
+
+  pinB = L.marker([locB.lat, locB.lon], { icon: pin('B','#0a1628','#f5820a') })
+    .addTo(MAP)
+    .bindPopup('<b>🏁 Drop-off</b><br>' + shortName(locB.name));
+
+  /* Route line — coords from OSRM are [lon,lat], Leaflet needs [lat,lon] */
+  var latlngs = coords.map(function(c){ return [c[1], c[0]]; });
+  routeLine = L.polyline(latlngs, { color:'#f5820a', weight:6, opacity:.9 }).addTo(MAP);
+
+  MAP.fitBounds(routeLine.getBounds().pad(0.2), { animate:true });
+  MAP.invalidateSize();
+  setTimeout(function(){ if(pinA) pinA.openPopup(); }, 800);
+}
+
+/* ================================================================
+   AUTOCOMPLETE
+================================================================ */
+function initAC(inputId, listId) {
+  var inp  = document.getElementById(inputId);
+  var list = document.getElementById(listId);
+  if (!inp || !list) return;
+
+  var timer = null;
+
+  inp.addEventListener('input', function() {
+    clearTimeout(timer);
+    var q = inp.value.trim();
+    if (q.length < 3) { closeSuggest(listId); return; }
+
+    timer = setTimeout(function() {
+      fetch(SUGGEST + encodeURIComponent(q), { headers:{ 'Accept-Language':'en' } })
+      .then(function(r){ return r.json(); })
+      .then(function(data) {
+        list.innerHTML = '';
+        if (!data || !data.length) { closeSuggest(listId); return; }
+        data.forEach(function(item) {
+          var li = document.createElement('li');
+          var re = new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i');
+          li.innerHTML = item.display_name.replace(re,'<b>$1</b>');
+          li.title = item.display_name;
+          li.addEventListener('click', function() {
+            inp.value = item.display_name;
+            CACHE[item.display_name.toLowerCase()] = { lat:+item.lat, lon:+item.lon, name:item.display_name };
+            closeSuggest(listId);
+          });
+          list.appendChild(li);
+        });
+        list.classList.remove('hidden');
+      })
+      .catch(function(){ closeSuggest(listId); });
+    }, 380);
+  });
+
+  inp.addEventListener('keydown', function(e) {
+    var items = list.querySelectorAll('li');
+    var cur   = list.querySelector('li.active');
+    var idx   = cur ? Array.prototype.indexOf.call(items, cur) : -1;
+    if (e.key==='ArrowDown') { e.preventDefault(); highlight(items, Math.min(idx+1, items.length-1)); }
+    else if (e.key==='ArrowUp') { e.preventDefault(); highlight(items, Math.max(idx-1,0)); }
+    else if (e.key==='Enter') { e.preventDefault(); if(cur) cur.click(); else doCalculate(); }
+    else if (e.key==='Escape') { closeSuggest(listId); }
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!inp.contains(e.target) && !list.contains(e.target)) closeSuggest(listId);
+  });
+}
+
+function highlight(items, idx) {
+  items.forEach(function(li,i){ li.classList.toggle('active', i===idx); });
+  if (items[idx]) items[idx].scrollIntoView({ block:'nearest' });
+}
+
+function closeSuggest(id) {
+  var el = document.getElementById(id) || id;
+  if (el && el.classList) { el.innerHTML=''; el.classList.add('hidden'); }
+}
+
+/* ================================================================
+   BOOKING FORM
+================================================================ */
+function initBookingForm() {
+  var form = document.getElementById('bookingForm');
+  var succ = document.getElementById('bookingSuccess');
+  var newB = document.getElementById('newBookingBtn');
+  if (!form) return;
+
+  /* Min date = today */
+  var bDate = document.getElementById('bDate');
+  if (bDate) bDate.min = today();
+
+  /* Service cards → pre-fill cargo */
+  document.querySelectorAll('.svc-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var sel = document.getElementById('bCargo');
+      if (sel && btn.dataset.cargo) { sel.value = btn.dataset.cargo; pulse(sel); }
+    });
+  });
+
+  /* Calculator book button → pre-fill form */
+  var cbn = document.getElementById('calcBookNow');
+  if (cbn) {
+    cbn.addEventListener('click', function() {
+      setVal('bPickup',  cbn.dataset.pickup  || '');
+      setVal('bDropoff', cbn.dataset.dropoff || '');
+      if (cbn.dataset.km) {
+        setVal('bEstKm',    cbn.dataset.km + ' km');
+        setVal('bEstPrice', '₱' + parseInt(cbn.dataset.price).toLocaleString());
+        pulse(document.getElementById('bEstKm'));
+        pulse(document.getElementById('bEstPrice'));
+        var hint = document.getElementById('estHint');
+        if (hint) { hint.textContent='✅ Distance and price auto-filled from the calculator.'; hint.classList.add('filled'); }
+      }
+    });
+  }
+
+  /* Live clear errors */
+  form.querySelectorAll('input, select, textarea').forEach(function(el) {
+    el.addEventListener('input',  function(){ clearFerr(el); });
+    el.addEventListener('change', function(){ clearFerr(el); });
+  });
+
+  /* Submit */
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateForm()) return;
+    setBtnBusy(true, 'Submitting…');
+    setTimeout(function() {
+      buildSummary();
+      setText('bookingRef', genRef());
+      form.classList.add('hidden');
+      succ.classList.remove('hidden');
+      setBtnBusy(false, 'Submit Booking Request');
+      succ.scrollIntoView({ behavior:'smooth', block:'center' });
+    }, 1400);
+  });
+
+  /* New booking */
+  if (newB) {
+    newB.addEventListener('click', function() {
+      form.reset();
+      clearAllFerr();
+      var hint = document.getElementById('estHint');
+      if (hint) { hint.innerHTML='💡 Use the <a href="#calculator">Price Calculator</a> above to auto-fill the distance and price.'; hint.classList.remove('filled'); }
+      succ.classList.add('hidden');
+      form.classList.remove('hidden');
+      form.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+  }
+}
+
+function buildSummary() {
+  setText('sumName',  getVal('bName'));
+  setText('sumPhone', getVal('bPhone'));
+  setText('sumCargo', getVal('bCargo') || '—');
+  setText('sumPickup',  getVal('bPickup')  || '—');
+  setText('sumDropoff', getVal('bDropoff') || '—');
+  var d = getVal('bDate'), t = getVal('bTime');
+  setText('sumDateTime', (d ? fmtDate(d) : '') + (t ? '  ' + fmtTime(t) : '') || '—');
+  var km = getVal('bEstKm'), pr = getVal('bEstPrice');
+  var kr = document.getElementById('sumKmRow'), pr2 = document.getElementById('sumPriceRow');
+  if (km)  { setText('sumKm',    km);  if(kr)  kr.style.display=''; }  else if(kr)  kr.style.display='none';
+  if (pr)  { setText('sumPrice', pr);  if(pr2) pr2.style.display=''; } else if(pr2) pr2.style.display='none';
+}
+
+function validateForm() {
+  clearAllFerr();
+  var ok = true;
+  [['bName','Full name is required.'],['bPhone','Phone number is required.'],
+   ['bCargo','Please select a cargo type.'],['bPickup','Pickup location is required.'],
+   ['bDropoff','Drop-off location is required.'],['bDate','Please select a date.'],
+   ['bTime','Please select a time.']
+  ].forEach(function(f) {
+    var el = document.getElementById(f[0]);
+    if (!el || !el.value.trim()) { setFerr(f[0], f[1]); if(el) el.classList.add('err'); ok=false; }
+  });
+  var em = document.getElementById('bEmail');
+  if (em && em.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) { setFerr('bEmail','Invalid email.'); em.classList.add('err'); ok=false; }
+  var ph = document.getElementById('bPhone');
+  if (ph && ph.value.trim()) {
+    var c = ph.value.replace(/[\s\-()+]/g,'');
+    if (!/^(09\d{9}|639\d{9})$/.test(c)) { setFerr('bPhone','Enter valid PH number e.g. 09171234567.'); ph.classList.add('err'); ok=false; }
+  }
+  var bd = document.getElementById('bDate');
+  if (bd && bd.value && bd.value < today()) { setFerr('bDate','Select today or a future date.'); bd.classList.add('err'); ok=false; }
+  var cs = document.getElementById('bConsent');
+  if (!cs || !cs.checked) { setFerr('bConsent','Please check the consent box.'); ok=false; }
+  if (!ok) { var f = document.querySelector('input.err, select.err'); if(f) f.scrollIntoView({ behavior:'smooth', block:'center' }); }
+  return ok;
+}
+
+function setBtnBusy(busy, label) {
+  var btn=document.getElementById('submitBtn'), lbl=document.getElementById('submitLabel'), sp=document.getElementById('submitSpinner');
+  if(btn) btn.disabled=busy; if(lbl) lbl.textContent=label; if(sp) sp.classList.toggle('hidden',!busy);
+}
+
+/* ================================================================
+   NAV
+================================================================ */
+function initNav() {
+  var hdr=document.getElementById('header'), hbg=document.getElementById('hamburger'), nl=document.getElementById('navLinks');
+  window.addEventListener('scroll', function(){ if(hdr) hdr.classList.toggle('scrolled', window.scrollY>50); }, {passive:true});
+  if (hbg && nl) {
+    hbg.addEventListener('click', function(){
+      var open=nl.classList.toggle('open'); hbg.classList.toggle('open',open);
+      hbg.setAttribute('aria-expanded',String(open)); document.body.style.overflow=open?'hidden':'';
+    });
+    nl.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ nl.classList.remove('open'); hbg.classList.remove('open'); hbg.setAttribute('aria-expanded','false'); document.body.style.overflow=''; });
+    });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var sel=a.getAttribute('href'); if(sel==='#') return;
+      var t=document.querySelector(sel); if(!t) return;
+      e.preventDefault();
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - (hdr?hdr.offsetHeight:72) - 8, behavior:'smooth' });
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var secs=document.querySelectorAll('section[id]'), lks=document.querySelectorAll('.nav-link');
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ var id=en.target.id; lks.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href')==='#'+id); }); } });
+    },{threshold:0.3}).observe && document.querySelectorAll('section[id]').forEach(function(s){ new IntersectionObserver(function(ens){ ens.forEach(function(en){ if(en.isIntersecting){ lks.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href')==='#'+en.target.id); }); }}); },{threshold:0.3}).observe(s); });
+  }
+}
+
+function initBackToTop() {
+  var btn=document.getElementById('backToTop'); if(!btn) return;
+  window.addEventListener('scroll', function(){ btn.classList.toggle('show', window.scrollY>450); }, {passive:true});
+  btn.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+}
+
+function initFleetPhoto() {
+  var p=document.getElementById('fleetPhoto'), f=document.getElementById('fleetFallback'); if(!p||!f) return;
+  p.addEventListener('error', function(){ p.style.display='none'; f.style.display='flex'; });
+  if (!p.getAttribute('src') || p.naturalWidth===0) { p.style.display='none'; f.style.display='flex'; }
+}
+
+function initScrollReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  var els=document.querySelectorAll('.card,.fleet-card,.review-card,.contact-card,.info-card,.price-main-card');
+  els.forEach(function(el){ el.classList.add('sr'); });
+  var io=new IntersectionObserver(function(entries){ entries.forEach(function(en,i){ if(en.isIntersecting){ setTimeout(function(){ en.target.classList.add('in'); },i*70); io.unobserve(en.target); } }); },{threshold:0.1});
+  els.forEach(function(el){ io.observe(el); });
+}
+
+/* ================================================================
+   TINY HELPERS
+================================================================ */
+function show(id)       { var e=document.getElementById(id); if(e) e.classList.remove('hidden'); }
+function hide(id)       { var e=document.getElementById(id); if(e) e.classList.add('hidden'); }
+function setText(id,t)  { var e=document.getElementById(id); if(e) e.textContent=t; }
+function getVal(id)     { var e=document.getElementById(id); return e?e.value.trim():''; }
+function setVal(id,v)   { var e=document.getElementById(id); if(e) e.value=v; }
+function today()        { return new Date().toISOString().split('T')[0]; }
+function genRef()       { return 'JR-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).substr(2,5).toUpperCase(); }
+function shortName(n)   { return (n||'').split(',').slice(0,3).join(','); }
+function fmtSec(s)      { var h=Math.floor(s/3600),m=Math.floor((s%3600)/60); return h>0?h+'h '+m+'min':m>0?m+' min':'<1 min'; }
+function fmtDate(d)     { var p=d.split('-'),mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return mn[+p[1]-1]+' '+p[2]+', '+p[0]; }
+function fmtTime(t)     { var p=t.split(':'),h=+p[0],a=h>=12?'PM':'AM'; return (h%12||12)+':'+p[1]+' '+a; }
+function showErr(msg)   { setText('calcErrorText',msg); show('calcError'); }
+function setFerr(id,m)  { var e=document.getElementById('err-'+id); if(e) e.textContent=m; }
+function clearFerr(el)  { el.classList.remove('err'); var e=document.getElementById('err-'+el.id); if(e) e.textContent=''; }
+function clearAllFerr() { document.querySelectorAll('.ferr').forEach(function(e){e.textContent='';}); document.querySelectorAll('.err').forEach(function(e){e.classList.remove('err');}); }
+function pulse(el)      { if(!el)return; el.style.boxShadow='0 0 0 3px rgba(245,130,10,.3)'; el.style.borderColor='#f5820a'; setTimeout(function(){el.style.boxShadow='';el.style.borderColor='';},2000); }
+function setBusy(b,l)   { var btn=document.getElementById('calcBtn'),lbl=document.getElementById('calcBtnLabel'),sp=document.getElementById('calcBtnSpinner'); if(btn)btn.disabled=b; if(lbl)lbl.textContent=b?l:'🧮 Calculate Price'; if(sp)sp.classList.toggle('hidden',!b); }
+
+/* ================================================================
+   INIT
+================================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+  initNav();
+  initBackToTop();
+  initBookingForm();
+  initFleetPhoto();
+  initScrollReveal();
+  initAC('calcPickup',  'pickupSuggest');
+  initAC('calcDropoff', 'dropoffSuggest');
+
+  var cb = document.getElementById('calcBtn');
+  if (cb) cb.addEventListener('click', doCalculate);
+  ['calcPickup','calcDropoff'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();doCalculate();} });
+  });
+});
+
+/* Boot map on window.onload — guarantees Leaflet is fully parsed
+   AND #calcMap has its real rendered pixel height */
+window.onload = function() {
+  bootMap();
+};
+
+</script>
+
+</body>
+</html>
